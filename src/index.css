@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #FFEACF;
+  background: #0E160D;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Background layer shared across pages */
+.app-bg {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #0E160D;
+  background-image:
+    radial-gradient(60% 60% at 20% 10%, rgba(255, 234, 207, 0.08) 0%, transparent 60%),
+    radial-gradient(50% 50% at 85% 90%, rgba(255, 234, 207, 0.07) 0%, transparent 60%),
+    linear-gradient(180deg, #162114 0%, #0E160D 100%);
+  background-attachment: fixed;
+}
+.app-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 234, 207, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
+
+/* Gold foil gradient text */
+.text-foil {
+  background: linear-gradient(100deg, #FFEACF 0%, #E8C98C 40%, #FFEACF 60%, #E8C98C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Subtle chrome for cards */
+.panel {
+  background: linear-gradient(180deg, rgba(31, 44, 28, 0.88), rgba(22, 33, 20, 0.88));
+  border: 1px solid rgba(255, 234, 207, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 234, 207, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+.panel-hover {
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.panel-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 234, 207, 0.42);
+  box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 234, 207, 0.18);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 14px;
+  padding: 0.75rem 1.25rem;
+  transition: all 160ms ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+}
+.btn-primary {
+  background: linear-gradient(180deg, #FFEACF, #E8C98C);
+  color: #162114;
+  border-color: #E8C98C;
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px -8px rgba(255, 234, 207, 0.5);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  background: transparent;
+  color: #FFEACF;
+  border-color: rgba(255, 234, 207, 0.35);
+}
+.btn-ghost:hover {
+  border-color: #FFEACF;
+  background: rgba(255, 234, 207, 0.08);
+}
+.btn-danger {
+  background: linear-gradient(180deg, #7A1F1F, #5A1515);
+  color: #FFE8E8;
+  border-color: rgba(255, 200, 200, 0.3);
+}
+.btn-danger:hover {
+  filter: brightness(1.1);
+}
+
+/* Inputs */
+.field {
+  background: rgba(14, 22, 13, 0.6);
+  border: 1px solid rgba(255, 234, 207, 0.22);
+  border-radius: 12px;
+  color: #FFEACF;
+  padding: 0.75rem 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.field::placeholder {
+  color: rgba(255, 234, 207, 0.45);
+}
+.field:focus {
+  border-color: #FFEACF;
+  box-shadow: 0 0 0 3px rgba(255, 234, 207, 0.18);
+}
+
+/* Status chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.chip-waiting { color: #FFEACF; background: rgba(255, 234, 207, 0.08); border-color: rgba(255, 234, 207, 0.3); }
+.chip-called { color: #7CFF9E; background: rgba(124, 255, 158, 0.08); border-color: rgba(124, 255, 158, 0.35); }
+.chip-shooting { color: #7ABEFF; background: rgba(122, 190, 255, 0.08); border-color: rgba(122, 190, 255, 0.35); }
+.chip-done { color: #C9B28A; background: rgba(201, 178, 138, 0.08); border-color: rgba(201, 178, 138, 0.3); }
+.chip-cancelled { color: #FFA1A1; background: rgba(255, 161, 161, 0.08); border-color: rgba(255, 161, 161, 0.3); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 234, 207, 0.18); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 234, 207, 0.32); }
+
+/* QR reader frame override */
+#qr-reader {
+  border: none !important;
+  padding: 0 !important;
+}
+#qr-reader video {
+  border-radius: 12px;
+  width: 100% !important;
+}
+
+/* Swipe row */
+.swipe-row {
+  touch-action: pan-y;
+}
